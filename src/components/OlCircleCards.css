@@ -1,0 +1,176 @@
+.ol-circle-cards-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ 
+.process-title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #2d3748;
+  font-weight: 700;
+}
+ 
+.process-description {
+  font-size: 1.1rem;
+  color: #718096;
+  margin-bottom: 60px;
+}
+ 
+.steps-list {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 0;
+  list-style: none;
+  counter-reset: step-counter;
+}
+ 
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  counter-increment: step-counter;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+ 
+.step-connector {
+  position: absolute;
+  top: 40px;
+  left: -50%;
+  right: 50%;
+  height: 3px;
+  background: #e2e8f0;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+ 
+.step-item:first-child .step-connector {
+  display: none;
+}
+ 
+.step-number {
+  position: absolute;
+  top: -30px;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #a0aec0;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+ 
+.step-item.active .step-number {
+  background-color: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+  transform: scale(1.2);
+}
+ 
+.icon-container {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  border: 3px solid #e2e8f0;
+}
+ 
+.step-item.active .icon-container {
+  background: var(--accent-color);
+  transform: scale(1.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: white;
+}
+ 
+.step-icon {
+  font-size: 28px;
+  color: #a0aec0;
+  transition: all 0.3s ease;
+}
+ 
+.step-item.active .step-icon {
+  color: white;
+  transform: scale(1.1);
+}
+ 
+.step-content {
+  margin-top: 20px;
+  text-align: center;
+  opacity: 0.7;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+ 
+.step-item.active .step-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+.title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #2d3748;
+}
+ 
+.descr {
+  color: #718096;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+ 
+/* Hover effects */
+.step-item:hover .icon-container {
+  transform: scale(1.1);
+}
+ 
+.step-item:hover .step-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+/* Responsive design */
+@media (max-width: 900px) {
+  .steps-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+ 
+  .step-item {
+    flex: 0 0 calc(50% - 30px);
+    margin-bottom: 40px;
+  }
+ 
+  .step-connector {
+    display: none;
+  }
+}
+ 
+@media (max-width: 600px) {
+  .step-item {
+    flex: 0 0 100%;
+  }
+ 
+  .process-title {
+    font-size: 2rem;
+  }
+}
